@@ -80,26 +80,26 @@
     "configuration":{
       "title": "Decipher",
       "properties": {
-        "decipher.llmProvider": {
+        "decipher.LLM Provider": {
           "type": "string",
-          "default": "anthropic",
+          "default": "Anthropic",
           "markdownDescription": "LLM provider for generating explanations. Supported: `anthropic`. Add the matching API below.",
           "order": 1
         },
-        "decipher.llmApiKey": {
+        "decipher.LLM API Key": {
           "type": "string",
           "default": "",
           "description": "API key for the selected LLM provider. Required.",
           "secret": true,
           "order": 2
         },
-        "decipher.llmModel": {
+        "decipher.LLM Model": {
           "type": "string",
           "default": "claude-sonnet-5",
-          "markdownDescription": "Model ID for the selected LLM provider. Anthropics defaults: `claude-sonnet-5` (balanced), `claude-opus-5` (thorough), `claude-haiku-4-5-20251001` (fastest) . See all at [platform.claude.com/docs/en/models/overview](https://platform.claude.com/docs/en/models/overview).",
+          "markdownDescription": "Model ID for the selected LLM provider. e.g. `claude-sonnet-5` (Anthropic). Check your provider's docs for available models.",
           "order": 3
         },
-        "decipher.llmMaxTokens": {
+        "decipher.LLM Max Tokens": {
           "type": "number",
           "default": 1024,
           "minimum": 256,
@@ -107,32 +107,32 @@
           "description": "Maximum tokens the LLM can use per explanation. Higher = more detailed but slower and vice-versa.",
           "order": 4
         },
-        "decipher.sttProvider": {
+        "decipher.STT Provider": {
           "type": "string",
           "default": "openai",
           "markdownDescription": "Speech-to-text provider for voice input. Supported: `openai`.",
           "order": 5
         },
-        "decipher.sttApiKey": {
+        "decipher.STT API Key": {
           "type": "string",
           "default": "",
           "description": "API key for selected speech-to-text provider. Required for voice input.",
           "secret": true,
           "order": 6
         },
-        "decipher.sttModel": {
+        "decipher.STT Model": {
           "type": "string",
           "default": "whisper-1",
           "markdownDescription": "Model ID for the selected STT provider. e.g. `whisper-1` (OpenAI). Check your provider's docs for available models.",
           "order": 7
         },
-        "decipher.sttLanguage": {
+        "decipher.STT Language": {
           "type": "string",
           "default": "en",
           "description": "Language hint for transcription (ISO-639-1 code, e.g. 'en', 'fr', 'de').",
           "order": 8
         },
-        "decipher.inputMode": {
+        "decipher.Input Mode": {
           "type": "string",
           "enum": ["text", "voice"],
           "enumDescriptions": [
@@ -143,32 +143,32 @@
           "description": "How you want to input questions to Decipher.",
           "order": 9
         },
-        "decipher.ttsProvider": {
+        "decipher.TTS Provider": {
           "type": "string",
-          "default": "elevenLabs",
+          "default": "ElevenLabs",
           "markdownDescription": "Text-to-speech provider for voice input. Supported: `elevenlabs`",
           "order": 10
         },
-        "decipher.ttsApiKey": {
+        "decipher.TTS API Key": {
           "type": "string",
           "default": "",
           "description": "API key for the selected TTS provider. Required - Decipher always speaks its explanations.",
           "secret": true,
           "order": 11
         },
-        "decipher.ttsModel": {
+        "decipher.TTSModel": {
           "type": "string",
           "default": "eleven_turbo_v2_5",
           "markdownDescription": "Model ID for the selected TTS provider. e.g. `eleven_turbo_v2_5` (ElevenLabs). Check your provider's docs for available models.",
           "order": 12
         },
-        "decipher.ttsVoiceId": {
+        "decipher.TTS VoiceId": {
           "type": "string",
           "default": "21m00Tcm4TlvDq8ikWAM",
-          "description": "Voice ID for the selected TTS provider. Default is ElevenLabs 'Rachel' - calm and clear, well-suited for technical narration. Browse ElevenLabs voices at elevenlabs.io/voice-library.",
+          "description": "Voice ID for the selected TTS provider. Default is ElevenLabs 'Rachel' - calm and clear, well-suited for technical narration.",
           "order": 13
         },
-        "decipher.ttsStability": {
+        "decipher.TTS Stability": {
           "type": "number",
           "default": 0.5,
           "minimum": 0,
@@ -176,7 +176,7 @@
           "description": "Voice stability (0-1). Lower = more expressive and varied. Higher = more consistent. Behavior varies by provider.",
           "order": 14
         },
-        "decipher.ttsSimilarityBoost": {
+        "decipher.TTS Similarity Boost": {
           "type": "number",
           "default": 0.75,
           "minimum": 0,
@@ -184,19 +184,19 @@
           "description": "Similarity boost (0-1). Higher = closer to the original voice profile. Behavior varies by provider.",
           "order": 15
         },
-        "decipher.highlightEnabled": {
+        "decipher.Highlight Enabled": {
           "type": "boolean",
           "default": true,
           "description": "Highlight relevant code lines in the editor while Decipher explains them.",
           "order": 16
         },
-        "decipher.highlightColor": {
+        "decipher.Highlight Color": {
           "type": "string",
           "default": "rgba(255, 200, 0, 0.15)",
           "description": "Background color for code highlights during explanation (CSS rgba value).",
           "order": 17
         },
-        "decipher.outputChannel": {
+        "decipher.Output Channel": {
           "type": "string",
           "enum": ["panel", "notification", "both"],
           "enumDescriptions": [
