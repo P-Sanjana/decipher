@@ -4,10 +4,9 @@
   "description": "Voice-driven codebase explainer for VS Code, like a senior dev talking through it.",
   "version": "0.0.1",
   "publisher": "sanjanapodduturi",
-  "icon": "TODO",
   "galleryBanner": {
     "color": "1a1a2e",
-    "theem": "dark"
+    "theme": "dark"
   },
   "engines": {
     "vscode": "^1.85.0"
@@ -20,8 +19,7 @@
   "activationEvents": [
     "onCommand:decipher.explainSelection",
     "onCommand:decipher.explainFile",
-    "onCommand:decipher.askQuestion",
-    "onCommand:decipher.askQuestionVoice"
+    "onCommand:decipher.askQuestion"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -43,12 +41,6 @@
         "title": "Decipher:Ask a Question",
         "category": "Decipher",
         "icon": "$(question)"
-      },
-      {
-        "command": "decipher.askQuestionVoice",
-        "title": "Decipher: Ask a Question (Voice)",
-        "category": "Decipher",
-        "icon": "$(mic)"
       }
     ],
     "keybindings": [
@@ -69,34 +61,58 @@
         "key": "ctrl+shift+q",
         "mac": "cmd+shift+q",
         "when": "editorTextFocus"
-      },
-      {
-        "command": "decipher.askQuestionVoice",
-        "key": "ctrl+shift+v",
-        "mac": "cmd+shift+v",
-        "when": "editorTextFocus"
       }
     ],
     "configuration":{
       "title": "Decipher",
       "properties": {
-        "decipher.LLM Provider": {
+        "decipher.LLM Model": {
           "type": "string",
-          "default": "Anthropic",
-          "markdownDescription": "LLM provider for generating explanations. Supported: `anthropic`. Add the matching API below.",
-          "order": 1
+          "enum": [
+            "claude-sonnet-5-5",
+            "claude-opus-5-5",
+            "claude-haiku-5-5",
+            "claude-fable-5-2",
+            "gpt-6.1-sol",
+            "gpt-5.6-sol",
+            "gpt-5.5",
+            "gemini-4-neon",
+            "gemini-4-hydrogen",
+            "gemini-3.8-flash"
+          ],
+          "enumItemLabels": [
+            "Claude Sonnet 5.5",
+            "Claude Opus 5.5",
+            "Claude Haiku 5.5",
+            "Claude Fable 5.2",
+            "GPT-6.1 Sol",
+            "GPT-5.6 Sol",
+            "GPT-5.5",
+            "Gemini 4 Neon",
+            "Gemini 4 Hydrogen",
+            "Gemini 3.8 Flash"
+          ],
+          "enumDescriptions": [
+            "Anthropic. Best balance of quality and speed for spoken explanations.",
+            "Anthropic. Higher quality, slower and more expensive.",
+            "Anthropic. Fastest and cheapest Claude model.",
+            "Anthropic. Strongest reasoning. Highest cost.",
+            "OpenAI. Current recommended GPT model.",
+            "OpenAI. Strong general model.",
+            "OpenAI. Stable previous generation.",
+            "Google. Newest Gemini text model.",
+            "Google. Lower cost, free tier available.",
+            "Google. Fast model for shorter explanations."
+          ],
+          "default": "claude-sonnet-5-5",
+          "markdownDescription": "Model that writes the explanation. The name shows which company hosts it, and the API key below must be for that company.",
+          "order": 2
         },
         "decipher.LLM API Key": {
           "type": "string",
           "default": "",
           "description": "API key for the selected LLM provider. Required.",
           "secret": true,
-          "order": 2
-        },
-        "decipher.LLM Model": {
-          "type": "string",
-          "default": "claude-sonnet-5",
-          "markdownDescription": "Model ID for the selected LLM provider. e.g. `claude-sonnet-5` (Anthropic). Check your provider's docs for available models.",
           "order": 3
         },
         "decipher.LLM Max Tokens": {
@@ -107,23 +123,44 @@
           "description": "Maximum tokens the LLM can use per explanation. Higher = more detailed but slower and vice-versa.",
           "order": 4
         },
-        "decipher.STT Provider": {
+        "decipher.STT Model": {
           "type": "string",
-          "default": "openai",
-          "markdownDescription": "Speech-to-text provider for voice input. Supported: `openai`.",
-          "order": 5
+          "enum": [
+            "gpt-4o-mini-transcribe",
+            "gpt-4o-transcribe",
+            "whisper-1",
+            "nova-3",
+            "flux-general-en",
+            "scribe_v3",
+            "scribe_v3_live"
+          ],
+          "enumItemLabels": [
+            "GPT-4o mini transcribe",
+            "GPT-4o transcribe",
+            "Whisper",
+            "Nova 3",
+            "Flux (English)",
+            "Scribe v3",
+            "Scribe v3 Live"
+          ],
+          "enumDescriptions": [
+            "OpenAI. Fast transcription for short questions.",
+            "OpenAI. Higher accuracy transcription.",
+            "OpenAI. Widely used Whisper model.",
+            "Deepgram. General speech recognition for meetings and noisy audio.",
+            "Deepgram. Conversational English, with turn detection.",
+            "ElevenLabs. Most accurate transcription of a recording.",
+            "ElevenLabs. Real-time transcription for a spoken question."
+          ],
+          "default": "gpt-4o-mini-transcribe",
+          "markdownDescription": "Model that turns speech into text. The name shows which company hosts it, and the API key below must be for that company.",
+          "order": 6
         },
         "decipher.STT API Key": {
           "type": "string",
           "default": "",
           "description": "API key for selected speech-to-text provider. Required for voice input.",
           "secret": true,
-          "order": 6
-        },
-        "decipher.STT Model": {
-          "type": "string",
-          "default": "whisper-1",
-          "markdownDescription": "Model ID for the selected STT provider. e.g. `whisper-1` (OpenAI). Check your provider's docs for available models.",
           "order": 7
         },
         "decipher.STT Language": {
@@ -132,34 +169,47 @@
           "description": "Language hint for transcription (ISO-639-1 code, e.g. 'en', 'fr', 'de').",
           "order": 8
         },
-        "decipher.Input Mode": {
+        "decipher.TTSModel": {
           "type": "string",
-          "enum": ["text", "voice"],
-          "enumDescriptions": [
-            "Type questions using the input box.",
-            "Ask questions using the microphone, transcribed by the STT provider"
+          "enum": [
+            "eleven_v4_turbo",
+            "eleven_flash_v2_5",
+            "eleven_multilingual_v2",
+            "eleven_v3",
+            "gpt-4o-mini-tts",
+            "tts-1-hd",
+            "flux-haley-en",
+            "aura-2-thalia-en"
           ],
-          "default": "text",
-          "description": "How you want to input questions to Decipher.",
-          "order": 9
-        },
-        "decipher.TTS Provider": {
-          "type": "string",
-          "default": "ElevenLabs",
-          "markdownDescription": "Text-to-speech provider for voice input. Supported: `elevenlabs`",
-          "order": 10
+          "enumItemLabels": [
+            "Eleven v4 Turbo",
+            "Flash v2.5",
+            "Multilingual v2",
+            "Eleven v3",
+            "GPT-4o mini TTS",
+            "TTS 1 HD",
+            "Flux Haley",
+            "Aura 2 Thalia"
+          ],
+          "enumDescriptions": [
+            "ElevenLabs. Best real-time voice for narration.",
+            "ElevenLabs. Very fast, slightly less expressive.",
+            "ElevenLabs. Lifelike speech, broader language support.",
+            "ElevenLabs. Expressive speech, shorter clips.",
+            "OpenAI. Current speech model. Scheduled to shut down on January 6, 2027.",
+            "OpenAI. Higher quality classic voice. Same shutdown date.",
+            "Deepgram. Newer conversational English voice. The model id is the voice.",
+            "Deepgram. Clear English voice. The model id is the voice."
+          ],
+          "default": "eleven_v4_turbo",
+          "markdownDescription": "Model that speaks the explanation. The name shows which company hosts it, and the API key below must be for that company. The voice id stays a text field.",
+          "order": 11
         },
         "decipher.TTS API Key": {
           "type": "string",
           "default": "",
           "description": "API key for the selected TTS provider. Required - Decipher always speaks its explanations.",
           "secret": true,
-          "order": 11
-        },
-        "decipher.TTSModel": {
-          "type": "string",
-          "default": "eleven_turbo_v2_5",
-          "markdownDescription": "Model ID for the selected TTS provider. e.g. `eleven_turbo_v2_5` (ElevenLabs). Check your provider's docs for available models.",
           "order": 12
         },
         "decipher.TTS VoiceId": {
@@ -226,37 +276,6 @@
           "command": "decipher.askQuestion",
           "when": "editorTextFocus",
           "group": "decipher@3"
-        },
-        {
-          "command": "decipher.askQuestionVoice",
-          "when": "editorTextFocus",
-          "group": "decipher@4"
-        }
-      ],
-      "editor/title":[
-        {
-          "command": "decipher.explainFile",
-          "when": "editorTextFocus",
-          "group": "navigation"
-        }
-      ]
-    },
-    "viewsContainers": {
-      "activitybar": [
-        {
-          "id": "decipher",
-          "title": "Decipher",
-          "icon": "TODO"
-        }
-      ]
-    },
-    "views": {
-      "decipher": [
-        {
-          "id": "decipher.historyView",
-          "name": "Explanation History",
-          "type": "webview",
-          "icon": "TODO"
         }
       ]
     }

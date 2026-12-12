@@ -47,27 +47,10 @@ export interface AskQuestionPayload {
     context?: SelectionContext;
 }
 
-/**
- * Emitted by SelectionListener after the debounce timer fires.
- * Consumers (UI, pipeline) subscribe via the EventEmitter
- */
-export interface SelectionChangedEvent {
-    context: SelectionContext;
-
-    // Timestamp (Date.now()) when the debounced event fired.
-    timestamp: number;
-}
-
 export type DecipherState = "idle" | "queued" | "running" | "speaking" | "error";
 
 export interface ExtentionState {
     pipelineState: DecipherState;
     lastContext: SelectionContext | null;
     lastQuestion: string | null;
-}
-
-export interface DecipherConfig {
-    selectionDebounceMs: number;
-    autoPreviewOnSelect: boolean;
-    minSelectionLines: number;
 }

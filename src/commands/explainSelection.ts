@@ -18,7 +18,7 @@ export const explainSelectionCommand = async (outputChannel: vscode.OutputChanne
     }
     if (editor.selection.isEmpty) {
         vscode.window.showWarningMessage(
-            "Decipher: Select a function, class or block fo code to explain."
+            "Decipher: Select a function, class or block of code to explain."
         );
         return;
     }

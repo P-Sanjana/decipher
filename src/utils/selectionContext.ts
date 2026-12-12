@@ -18,7 +18,8 @@ export const buildSelectionContext = (editor: vscode.TextEditor): SelectionConte
         return null;
     }
 
-    const range = selection.isEmpty ? new vscode.Range(0, 0, document.lineCount - 1, 0)
+    const lastLineEnd = document.lineAt(document.lineCount - 1).range.end;
+    const range = selection.isEmpty ? new vscode.Range(0, 0, lastLineEnd.line, lastLineEnd.character)
                   : new vscode.Range(selection.start, selection.end);
     const selectedText = document.getText(range);
     if (!selectedText.trim()) {
@@ -50,17 +51,4 @@ export const buildSelectionContext = (editor: vscode.TextEditor): SelectionConte
         startLine,
         endLine
     };
-};
-
-/**
- * Returns true when the selection spans at least `minLines` full lines.
- * @param selection
- * @param minLines
- * @returns true if the selected lines are at least `minLines` otherwise false.
- */
-export const selectionMeetsMinLines = (
-    selection: vscode.Selection,
-    minLines: number
-): boolean => {
-    return selection.end.line - selection.start.line + 1 >= minLines;
 };

@@ -1,3 +1,4 @@
+import * as path from 'path';
 import * as vscode from 'vscode';
 import { ExplainFilePayload } from '../types';
 
@@ -20,7 +21,7 @@ export const explainFileCommand = async (
 
     const document = editor.document;
     const filePath = document.uri.fsPath;
-    if (!filePath) {
+    if (document.isUntitled || document.uri.scheme !== 'file') {
         vscode.window.showWarningMessage(
             "Decipher: No file exists on disk with given file path. Save the file to disk before explaining it."
         );
@@ -49,6 +50,6 @@ export const explainFileCommand = async (
 
     // TODO: send the paylaod to pipeline
     vscode.window.showInformationMessage(
-        "Decipher: Queued Explanation for ${document.fileName.splie('/).pop()}."
+        `Decipher: Queued Explanation for ${path.basename(filePath)}.`
     );
 };
