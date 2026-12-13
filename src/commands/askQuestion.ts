@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { runExplanation } from '../pipeline/runExplanation';
 import { buildSelectionContext } from '../utils/selectionContext';
 import { AskQuestionPayload } from '../types';
 
@@ -22,7 +23,10 @@ const placeholderFor = (context: AskQuestionPayload['context']): string => {
         : 'Ask anything about this codebase';
 };
 
-export const askQuestionCommand = async (outputChannel: vscode.OutputChannel): Promise<void> => {
+export const askQuestionCommand = async (
+    outputChannel: vscode.OutputChannel,
+    secrets: vscode.SecretStorage
+): Promise<void> => {
     let context = readSelectionContext();
 
     const voiceButton: vscode.QuickInputButton = {
@@ -75,14 +79,15 @@ export const askQuestionCommand = async (outputChannel: vscode.OutputChannel): P
     if (!question) {
         return;
     }
-    submitQuestion(outputChannel, question, context);
+    await submitQuestion(outputChannel, secrets, question, context);
 };
 
-export const submitQuestion = (
+export const submitQuestion = async (
     outputChannel: vscode.OutputChannel,
+    secrets: vscode.SecretStorage,
     question: string,
     context?: AskQuestionPayload['context']
-): void => {
+): Promise<void> => {
     const trimmed = question.trim();
     if (trimmed.length < 4) {
         vscode.window.showWarningMessage(
@@ -100,8 +105,5 @@ export const submitQuestion = (
             `with context: Language: ${context.languageId}, Range: ${context.startLine + 1} - ${context.endLine + 1}`
         );
     }
-    // TODO: send the payload to pipeline
-    vscode.window.showInformationMessage(
-        `Decipher: Got it - answering "${payload.question.slice(0, 60)}${payload.question.length > 60 ? '...' : ''}"`
-    );
+    await runExplanation(outputChannel, secrets, payload);
 };

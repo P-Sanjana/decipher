@@ -19,7 +19,12 @@
   "activationEvents": [
     "onCommand:decipher.explainSelection",
     "onCommand:decipher.explainFile",
-    "onCommand:decipher.askQuestion"
+    "onCommand:decipher.askQuestion",
+    "onCommand:decipher.setLlmApiKey",
+    "onCommand:decipher.setSttApiKey",
+    "onCommand:decipher.setTtsApiKey",
+    "onCommand:decipher.showTranscript",
+    "onView:decipher.transcriptView"
   ],
   "main": "./dist/extension.js",
   "contributes": {
@@ -41,25 +46,46 @@
         "title": "Decipher:Ask a Question",
         "category": "Decipher",
         "icon": "$(question)"
+      },
+      {
+        "command": "decipher.setLlmApiKey",
+        "title": "Decipher: Set LLM API Key",
+        "category": "Decipher"
+      },
+      {
+        "command": "decipher.setSttApiKey",
+        "title": "Decipher: Set Speech-to-Text API Key",
+        "category": "Decipher"
+      },
+      {
+        "command": "decipher.setTtsApiKey",
+        "title": "Decipher: Set Text-to-Speech API Key",
+        "category": "Decipher"
+      },
+      {
+        "command": "decipher.showTranscript",
+        "title": "Decipher: Toggle Transcript",
+        "category": "Decipher",
+        "icon": "$(comment-discussion)"
       }
     ],
     "keybindings": [
       {
         "command": "decipher.explainSelection",
-        "key": "ctrl+shift+d",
-        "mac": "cmd+shift+d",
+        "key": "ctrl+alt+e",
+        "mac": "cmd+alt+e",
         "when": "editorTextFocus && editorHasSelection"
       },
       {
         "command": "decipher.explainFile",
-        "key": "ctrl+shift+f",
-        "mac": "cmd+shift+f",
+        "key": "ctrl+alt+f",
+        "mac": "cmd+alt+f",
         "when": "editorTextFocus"
       },
       {
         "command": "decipher.askQuestion",
-        "key": "ctrl+shift+q",
-        "mac": "cmd+shift+q",
+        "key": "ctrl+alt+q",
+        "mac": "cmd+alt+q",
         "when": "editorTextFocus"
       }
     ],
@@ -105,15 +131,8 @@
             "Google. Fast model for shorter explanations."
           ],
           "default": "claude-sonnet-5-5",
-          "markdownDescription": "Model that writes the explanation. The name shows which company hosts it, and the API key below must be for that company.",
+          "markdownDescription": "Model that writes the explanation. The name shows which company hosts it. Set the key with Decipher: Set LLM API Key. It is stored in the operating system credential store.",
           "order": 2
-        },
-        "decipher.LLM API Key": {
-          "type": "string",
-          "default": "",
-          "description": "API key for the selected LLM provider. Required.",
-          "secret": true,
-          "order": 3
         },
         "decipher.LLM Max Tokens": {
           "type": "number",
@@ -153,15 +172,8 @@
             "ElevenLabs. Real-time transcription for a spoken question."
           ],
           "default": "gpt-4o-mini-transcribe",
-          "markdownDescription": "Model that turns speech into text. The name shows which company hosts it, and the API key below must be for that company.",
+          "markdownDescription": "Model that turns speech into text. The name shows which company hosts it. Set the key with Decipher: Set Speech-to-Text API Key. It is stored in the operating system credential store.",
           "order": 6
-        },
-        "decipher.STT API Key": {
-          "type": "string",
-          "default": "",
-          "description": "API key for selected speech-to-text provider. Required for voice input.",
-          "secret": true,
-          "order": 7
         },
         "decipher.STT Language": {
           "type": "string",
@@ -202,15 +214,8 @@
             "Deepgram. Clear English voice. The model id is the voice."
           ],
           "default": "eleven_v4_turbo",
-          "markdownDescription": "Model that speaks the explanation. The name shows which company hosts it, and the API key below must be for that company. The voice id stays a text field.",
+          "markdownDescription": "Model that speaks the explanation. The name shows which company hosts it. Set the key with Decipher: Set Text-to-Speech API Key. It is stored in the operating system credential store. The voice id stays a text field.",
           "order": 11
-        },
-        "decipher.TTS API Key": {
-          "type": "string",
-          "default": "",
-          "description": "API key for the selected TTS provider. Required - Decipher always speaks its explanations.",
-          "secret": true,
-          "order": 12
         },
         "decipher.TTS VoiceId": {
           "type": "string",
@@ -250,15 +255,33 @@
           "type": "string",
           "enum": ["panel", "notification", "both"],
           "enumDescriptions": [
-            "Voice output only, with transcript in the Decipher panel.",
+            "Voice output only, with the transcript in the Decipher sidebar.",
             "Voice output plus a VS Code notification with the explanation summary.",
-            "Show both the panel and a notification."
+            "Show both the sidebar and a notification."
           ],
           "default": "panel",
           "description": "Where Decipher displays its text explanations alongside voice output.",
           "order": 18
         }
       }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "decipher-sidebar",
+          "title": "Decipher",
+          "icon": "media/decipher.svg"
+        }
+      ]
+    },
+    "views": {
+      "decipher-sidebar": [
+        {
+          "type": "webview",
+          "id": "decipher.transcriptView",
+          "name": "Transcript"
+        }
+      ]
     },
     "menus": {
       "editor/context": [

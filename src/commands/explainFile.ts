@@ -1,5 +1,5 @@
-import * as path from 'path';
 import * as vscode from 'vscode';
+import { runExplanation } from '../pipeline/runExplanation';
 import { ExplainFilePayload } from '../types';
 
 /**
@@ -9,7 +9,8 @@ import { ExplainFilePayload } from '../types';
  */
 
 export const explainFileCommand = async (
-    outputChannel: vscode.OutputChannel
+    outputChannel: vscode.OutputChannel,
+    secrets: vscode.SecretStorage
 ): Promise<void> => {
     const editor = vscode.window.activeTextEditor;
     if (!editor) {
@@ -48,8 +49,5 @@ export const explainFileCommand = async (
         JSON.stringify({...payload, fullText: `<${fullText.length} chars>`}, null, 2)
     );
 
-    // TODO: send the paylaod to pipeline
-    vscode.window.showInformationMessage(
-        `Decipher: Queued Explanation for ${path.basename(filePath)}.`
-    );
+    await runExplanation(outputChannel, secrets, payload);
 };

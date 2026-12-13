@@ -1,4 +1,5 @@
 import * as vscode from 'vscode';
+import { runExplanation } from '../pipeline/runExplanation';
 import { buildSelectionContext } from '../utils/selectionContext';
 import { ExplainSelectionPayload } from '../types';
 
@@ -8,7 +9,10 @@ import { ExplainSelectionPayload } from '../types';
  * @param outputChannel to send the payload to
  * @returns Promise that resolves when the payload is sent
  */
-export const explainSelectionCommand = async (outputChannel: vscode.OutputChannel): Promise<void> => {
+export const explainSelectionCommand = async (
+    outputChannel: vscode.OutputChannel,
+    secrets: vscode.SecretStorage
+): Promise<void> => {
     const editor = vscode.window.activeTextEditor;
     if (!editor) {
         vscode.window.showWarningMessage(
@@ -37,10 +41,7 @@ export const explainSelectionCommand = async (outputChannel: vscode.OutputChanne
     );
     outputChannel.appendLine(JSON.stringify(payload, replacer, 2));
 
-    // TODO: send the paylaod to pipeline
-
-    vscode.window.showInformationMessage(`Decipher: Queued explanation for ${context.startLine + 1}-
-        ${context.endLine + 1}.`);
+    await runExplanation(outputChannel, secrets, payload);
 };
 
 /**
